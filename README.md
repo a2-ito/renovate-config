@@ -2,6 +2,19 @@
 
 a2-ito の全リポジトリで共有する Renovate の設定。
 
+## HashiCorp の更新を止めている（2026-12-09〜）
+
+`default.json` の `packageRules` で、`hashicorp/**` と `**/hashicorp/**`（`github.com/hashicorp/...` の Go モジュールや、レジストリ付きの Docker イメージ）に当たる依存の更新を止めている（`enabled: false`）。
+Terraform 本体（`.terraform-version`、`terraform_version`）、HashiCorp 製の provider（`hashicorp/aws` など）、`hashicorp/setup-terraform`、Docker イメージ、Go モジュールが対象。
+cloudflare など他社の provider と、ほかの依存の更新はそのまま続く。
+
+2026-12-05（UTC）に HashiCorp の GitHub の bot アカウントが乗っ取られ、リリース署名鍵などが漏れた可能性がある（HCSEC-2026-64）。
+署名検証を通る偽のリリースが出るおそれがあるため、HashiCorp が鍵のローテーション完了を公表するまで、新しい版を取り込まない。
+`default.json` には公開から日の浅い版を待つ `minimumReleaseAge` がないうえ、stock-forecast-web と uma-forecast-web は CI が通った PR を `manualmerge` ラベルなしで自動マージするため、止めないと Terraform の更新も自動で入ってしまう。
+
+再開するときはこのルールを消し、同時に `hashicorp/*` の取り込みに待機期間を入れるかを決める。
+停止前に作られた PR は Renovate が自分で片付ける。HashiCorp の更新だけの PR は次の実行で「- autoclosed」として閉じられ、他の更新と混ざった PR は次の schedule（月曜 0〜8 時）で HashiCorp を抜いて作り直される。作り直されるまでの間に自動マージされないよう、混ざった PR には `manualmerge` を付けるか、Dependency Dashboard から rebase させる。
+
 ## ファイル
 
 | ファイル                    | 役割                                                                                       |
