@@ -7,7 +7,6 @@
     ":timezone(Asia/Tokyo)",
     "group:allNonMajor"
   ],
-  "enabled": false,
   "schedule": ["* 0-8 * * 1"],
   "updateNotScheduled": false,
   "prConcurrentLimit": 5,
@@ -35,6 +34,11 @@
       "groupName": "terraform",
       "groupSlug": "terraform",
       "automerge": false
+    },
+    {
+      "description": "HashiCorp のリポジトリ侵害（2026-12-05 UTC、HCSEC-2026-64）でリリース署名鍵が漏れた可能性があるため、鍵のローテーション完了が公表されるまで HashiCorp の配布物（Terraform 本体・provider・setup-terraform・Docker イメージ・Go モジュール）を更新しない。再開の手順は README",
+      "matchPackageNames": ["hashicorp/**", "github.com/hashicorp/**"],
+      "enabled": false
     },
     {
       "description": "eslint-plugin-react が ESLint 10 の新しいルール API に未対応で、lint 実行時にクラッシュする (Error while loading rule 'react/display-name')。上流が対応したら外す",
