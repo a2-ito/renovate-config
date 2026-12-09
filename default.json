@@ -37,7 +37,7 @@
     },
     {
       "description": "HashiCorp のリポジトリ侵害（2026-12-05 UTC、HCSEC-2026-64）でリリース署名鍵が漏れた可能性があるため、鍵のローテーション完了が公表されるまで HashiCorp の配布物（Terraform 本体・provider・setup-terraform・Docker イメージ・Go モジュール）を更新しない。再開の手順は README",
-      "matchPackageNames": ["hashicorp/**", "github.com/hashicorp/**"],
+      "matchPackageNames": ["hashicorp/**", "**/hashicorp/**"],
       "enabled": false
     },
     {
