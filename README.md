@@ -2,6 +2,16 @@
 
 a2-ito の全リポジトリで共有する Renovate の設定。
 
+## 一時停止中（2026-12-09〜）
+
+`default.json` の `"enabled": false` で、この設定を読み込む全リポジトリの Renovate を止めている。
+
+2026-12-05（UTC）に HashiCorp の GitHub の bot アカウントが乗っ取られ、リリース署名鍵などが漏れた可能性がある（HCSEC-2026-64）。
+署名検証を通る偽のリリースが出るおそれがあるため、HashiCorp が鍵のローテーション完了を公表するまで、Terraform・provider・`hashicorp/setup-terraform` の新しい版を取り込まない。
+`default.json` には公開から日の浅い版を待つ `minimumReleaseAge` がないうえ、stock-forecast-web と uma-forecast-web は CI が通った PR を `manualmerge` ラベルなしで自動マージするため、Terraform の更新も自動で入ってしまう。
+
+再開するときは `"enabled": false` を消し、同時に `hashicorp/*` の取り込みに待機期間を入れるかを決める。
+
 ## ファイル
 
 | ファイル                    | 役割                                                                                       |
