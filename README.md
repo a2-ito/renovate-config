@@ -50,6 +50,15 @@ cloudflare など他社の provider と、ほかの依存の更新はそのま�
 - minor / patch は自動マージする。major は手で見る
 - major の PR には `no-automerge` と `manualmerge` を付ける。CI 成功後に自動マージするリポジトリは、このラベルで major を自動マージから外す
 - Terraform の更新だけは自動マージしない。plan を目で確かめたいため
+- 毎週、ほかの更新と同じ時間帯に lockfile を作り直す PR を作り、自動マージする（`lockFileMaintenance`）。
+  Renovate の更新 PR は `package.json` などに書いてある依存（npm の `overrides` を含む）が対象で、
+  間接依存は lockfile に古い版が残り続けるため。脆弱性の修正 PR も間接依存には来ないことがある
+  （2026-12、stock-forecast-web の cross-spawn は Dependabot のアラートが出ても PR が来なかった）。
+  `package.json` などの範囲は変えず、その範囲の中で最新にする
+- lockfile を作り直すスケジュールは `lockFileMaintenance.schedule` に別に書いている（Renovate の既定が独自の
+  スケジュールを持つため）。リポジトリ側で `schedule` を上書きするときは、こちらも合わせて上書きする
+- Terraform の lockfile（`.terraform.lock.hcl`）は作り直さない。provider が制約の範囲内で上がり、
+  plan を目で確かめる方針と、HashiCorp の配布物の更新を止めているルールの両方をすり抜けるため
 - Dependency Dashboard（更新の一覧を載せた Issue）を各リポジトリに作る
 
 ## 自動マージ
